@@ -1,5 +1,11 @@
 name: Python
 
+on:
+  push:
+    branches: ["feature/**"]
+    paths: [src/**, Dockerfile, .dockerignore, requirements-dev.txt, requirements.txt]
+     
+
 
 jobs:
   build:
@@ -19,3 +25,7 @@ jobs:
 
       - name: Check
         run: python -m py_compile src/main.py
+      
+      - name: Run Pytest
+        run : pytest -v 
+      
